@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<!-- ─────────────────────────────────────────────
+ 作者:司徒K  |  版本:V3.0  |  www.situking.com
+ 本提示词由「司徒K的贾维斯」优化生成,转载请保留署名
+───────────────────────────────────────────── -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{CONTENT_TITLE}} · 信息资产笔记</title>
+<style>
+    /* ============================================
+       视觉风格基准:何锦成"五类信息资产"卡片
+       米色羊皮纸底 + 衬线字体 + 砖红编号
+       ============================================ */
+    :root {
+        --bg:        #F4ECDC;
+        --bg-card:   #FAF3E3;
+        --text:      #2A2A2A;
+        --muted:     #6B6357;
+        --accent:    #B53A24;     /* 砖红色,用于编号、强调 */
+        --accent-soft: #E8B4A6;   /* 浅红色,用于高亮底色 */
+        --rule:      #C9BBA0;     /* 分隔线 */
+        --tag-bg:    #EDE2C8;
+        --high:      #B53A24;
+        --mid:       #C68442;
+        --low:       #8B8378;
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .container {
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 60px 50px;
+        background: var(--bg-card);
+        box-shadow: 0 2px 30px rgba(0,0,0,0.04);
+    }
+
+    /* —— 顶部:小标 + 大标题 + 作者 —— */
+    .eyebrow {
+        text-align: center;
+        letter-spacing: 0.5em;
+        color: var(--accent);
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    h1.course-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin: 0 0 10px;
+        letter-spacing: 0.05em;
+    }
+
+    h1.course-title .highlight {
+        background: linear-gradient(180deg, transparent 65%, var(--accent-soft) 65%);
+        padding: 0 4px;
+    }
+
+    .byline {
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+        letter-spacing: 0.3em;
+        margin: 20px 0 50px;
+    }
+
+    .byline::before, .byline::after {
+        content: "•";
+        margin: 0 12px;
+        color: var(--accent);
+    }
+
+    /* —— 引言段 —— */
+    .lede {
+        font-size: 16px;
+        line-height: 2;
+        margin: 0 0 40px;
+    }
+
+    .lede mark {
+        background: var(--accent-soft);
+        padding: 0 2px;
+    }
+
+    /* —— 大节分隔 —— */
+    hr.divider {
+        border: 0;
+        height: 1px;
+        background: var(--rule);
+        margin: 50px 0;
+    }
+
+    .section-marker {
+        text-align: center;
+        margin: 50px 0 30px;
+    }
+    .section-marker .label {
+        letter-spacing: 0.6em;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+    .section-marker h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 26px;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: 0.05em;
+    }
+    .section-marker .underline {
+        display: inline-block;
+        width: 32px;
+        height: 2px;
+        background: var(--accent);
+        margin-top: 12px;
+    }
+
+    /* —— 编号块(01 / 02 / ...) —— */
+    .asset-block {
+        margin: 40px 0;
+    }
+
+    .asset-block .num {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 56px;
+        font-weight: 800;
+        color: var(--accent);
+        line-height: 1;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 16px;
+    }
+
+    .asset-block h3 {
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: 0.05em;
+    }
+
+    .asset-block .body {
+        margin-top: 18px;
+        margin-left: 0;
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .asset-block .body strong {
+        color: var(--accent);
+    }
+
+    .asset-block + .asset-block {
+        margin-top: 40px;
+        padding-top: 40px;
+        border-top: 1px solid var(--rule);
+    }
+
+    /* —— 资产条目卡片 —— */
+    .item {
+        margin: 18px 0;
+        padding: 14px 18px;
+        background: rgba(255,255,255,0.4);
+        border-left: 3px solid var(--accent);
+        border-radius: 2px;
+    }
+
+    .item .item-id {
+        display: inline-block;
+        font-family: "Menlo", "Consolas", monospace;
+        font-size: 12px;
+        color: var(--muted);
+        margin-right: 8px;
+    }
+
+    .item .item-title {
+        font-weight: 700;
+        font-size: 17px;
+    }
+
+    .item .meta {
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
+    .tag {
+        display: inline-block;
+        padding: 2px 8px;
+        margin-right: 6px;
+        background: var(--tag-bg);
+        border-radius: 3px;
+        font-family: "Menlo", monospace;
+        font-size: 11px;
+        color: var(--muted);
+    }
+
+    .tag.value-high  { background: var(--high);  color: #fff; }
+    .tag.value-mid   { background: var(--mid);   color: #fff; }
+    .tag.value-low   { background: var(--low);   color: #fff; }
+
+    .xref {
+        font-family: "Menlo", monospace;
+        font-size: 12px;
+        color: var(--accent);
+        margin-top: 6px;
+        display: block;
+    }
+
+    /* —— 表格(信息资产看板) —— */
+    table.dashboard {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0 40px;
+        font-size: 14px;
+    }
+    table.dashboard th, table.dashboard td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--rule);
+        text-align: left;
+    }
+    table.dashboard th {
+        background: var(--tag-bg);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+    }
+    .one-thing {
+        margin-top: 24px;
+        padding: 18px 22px;
+        background: var(--accent-soft);
+        font-size: 17px;
+        line-height: 1.7;
+        border-left: 4px solid var(--accent);
+    }
+    .one-thing strong { color: var(--accent); }
+
+    /* —— 引用块(用于金句、收束陈述) —— */
+    blockquote.quote {
+        position: relative;
+        margin: 30px 0;
+        padding: 20px 30px 20px 50px;
+        font-style: italic;
+        font-size: 18px;
+        line-height: 1.8;
+        background: rgba(255,255,255,0.5);
+        border-radius: 2px;
+    }
+    blockquote.quote::before {
+        content: "❝";
+        position: absolute;
+        top: 8px;
+        left: 14px;
+        font-size: 36px;
+        color: var(--accent);
+        font-style: normal;
+    }
+
+    /* —— 收束陈述 —— */
+    .closing {
+        margin: 60px 0 20px;
+        padding: 30px 0 0;
+        border-top: 2px solid var(--accent);
+        text-align: center;
+    }
+    .closing .leadin {
+        font-size: 16px;
+        color: var(--muted);
+        margin-bottom: 30px;
+    }
+    .closing .refrain {
+        font-size: 18px;
+        line-height: 2.2;
+    }
+    .closing .refrain mark {
+        background: transparent;
+        color: var(--accent);
+        font-weight: 700;
+    }
+    .closing .verdict {
+        margin-top: 30px;
+        padding: 20px;
+        font-size: 17px;
+        line-height: 1.8;
+        font-weight: 500;
+    }
+
+    /* —— 页脚 —— */
+    .footer {
+        margin-top: 60px;
+        padding-top: 30px;
+        border-top: 1px solid var(--rule);
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 0.3em;
+    }
+    .footer em {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+    }
+
+    /* —— 列表 —— */
+    ul.clean {
+        list-style: none;
+        padding: 0;
+    }
+    ul.clean li {
+        padding: 6px 0;
+        position: relative;
+        padding-left: 18px;
+    }
+    ul.clean li::before {
+        content: "•";
+        color: var(--accent);
+        position: absolute;
+        left: 0;
+        top: 6px;
+    }
+
+    /* 打印样式 */
+    @media print {
+        body { background: #fff; }
+        .container { box-shadow: none; margin: 0; max-width: 100%; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 顶部标题 -->
+    <div class="eyebrow">方 法 论</div>
+    <h1 class="course-title">
+        <span class="highlight">{{CONTENT_TITLE}}</span>
+    </h1>
+    <div class="byline">{{SPEAKER_NAME}}<span style="margin: 0 8px;">·</span>信息资产笔记</div>
+
+    <!-- 引言 -->
+    <p class="lede">
+        面对一段录音、一场课、一段经历,我不太关心它"讲了什么"——我关心<mark>哪些信息值得留下来</mark>。
+        具体来说,我把素材里能沉淀的东西,分成五类。
+    </p>
+
+    <hr class="divider">
+
+    <!-- ===== Section 0: 信息资产看板 ===== -->
+    <div class="section-marker">
+        <div class="label">资 产 看 板</div>
+        <h2>The Dashboard</h2>
+        <span class="underline"></span>
+    </div>
+
+    <table class="dashboard">
+        <thead>
+            <tr><th>资产类别</th><th>数量</th><th>高价值</th><th>推荐优先看</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>业务启发</td><td>{{N2}}</td><td>{{H2}}</td><td>{{TOP2}}</td></tr>
+            <tr><td>内容素材</td><td>{{N3}}</td><td>{{H3}}</td><td>{{TOP3}}</td></tr>
+            <tr><td>方法工具</td><td>{{N4}}</td><td>{{H4}}</td><td>{{TOP4}}</td></tr>
+            <tr><td>行动问题</td><td>{{N5}}</td><td>{{H5}}</td><td>{{TOP5}}</td></tr>
+        </tbody>
+    </table>
+
+    <div class="one-thing">
+        <strong>今天最该被记住的 1 件事:</strong>{{ONE_THING}}
+    </div>
+
+    <hr class="divider">
+
+    <!-- ===== Section 1-5: 五类资产 ===== -->
+    <div class="section-marker">
+        <div class="label">五 类 信 息 资 产</div>
+        <h2>The Five Assets</h2>
+        <span class="underline"></span>
+    </div>
+
+    <!-- Asset 01 -->
+    <div class="asset-block">
+        <span class="num">01</span><h3>这个内容讲了什么</h3>
+        <div class="body">
+            {{ASSET_1_HTML}}
+        </div>
+    </div>
+
+    <!-- Asset 02 -->
+    <div class="asset-block">
+        <span class="num">02</span><h3>哪些对业务有启发</h3>
+        <div class="body">
+            {{ASSET_2_HTML}}
+        </div>
+    </div>
+
+    <!-- Asset 03 -->
+    <div class="asset-block">
+        <span class="num">03</span><h3>哪些能变成内容素材</h3>
+        <div class="body">
+            {{ASSET_3_HTML}}
+        </div>
+    </div>
+
+    <!-- Asset 04 -->
+    <div class="asset-block">
+        <span class="num">04</span><h3>哪些能沉淀成方法和工具</h3>
+        <div class="body">
+            {{ASSET_4_HTML}}
+        </div>
+    </div>
+
+    <!-- Asset 05 -->
+    <div class="asset-block">
+        <span class="num">05</span><h3>哪些应该变成行动或问题</h3>
+        <div class="body">
+            {{ASSET_5_HTML}}
+        </div>
+    </div>
+
+    <!-- ===== 收束陈述 ===== -->
+    <div class="closing">
+        <div class="leadin">
+            我分析的,是一段经历、一场课、一段录音里——
+        </div>
+        <div class="refrain">
+            哪些信息<mark>值得留下</mark>,<br>
+            哪些能帮我<mark>做决策</mark>,<br>
+            哪些能变成我的<mark>内容</mark>,<br>
+            哪些能变成<mark>工具</mark>,<br>
+            哪些能推动我的<mark>下一步行动</mark>。
+        </div>
+        <div class="verdict">
+            {{VERDICT}}
+        </div>
+    </div>
+
+    <div class="footer">
+        <em>— Field Notes —</em>
+        <div style="margin-top: 12px; font-size: 11px; letter-spacing: 0.2em; color: var(--muted); opacity: 0.7;">
+            本笔记由「司徒K的贾维斯」生成 · www.situking.com · 转载请保留署名
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
